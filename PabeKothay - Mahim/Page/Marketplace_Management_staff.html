@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Management | PabeKothay</title>
+    <link rel="stylesheet" href="../Design/style.css">
+    <script src="../Script/Marketplace_Management.js" defer></script>
+</head>
+<body class="dashboardPage marketplacePage">
+    <header class="topBar">
+        <a class="brand" href="../../index.html">
+            <img class="brandLogo" src="../icons/pabekothay_icon_only.svg" alt="">
+            <p class="brandName">PabeKothay</p>
+        </a>
+        <p class="portalName">Customer Support Officer Portal</p>
+    </header>
+
+    <nav>
+        <a href="../Page/Dashboard_staff.html">Dashboard</a>
+        <a class="selected" href="../Page/Marketplace_Management_staff.html">Marketplace Management</a>
+        <a href="../Page/Complaints_Issues_staff.html">Complaints &amp; Issues</a>
+        <a href="../Page/Access_Requests_staff.html">Access Requests</a>
+        <a class="logoutButton" href="Login_Staff.html" onclick="return confirm('Are you sure you want to log out?')">Log out</a>
+    </nav>
+
+    <div>
+        <h1>Marketplace Management</h1>
+        <p>Review reported posts and manage student buy and exchange requests.</p>
+
+        <section id="activity" class="activityTable">
+            <header class="sectionHeading">
+                <h2>Reported Posts</h2>
+                <p class="totalBadge">Total: 3 Posts</p>
+            </header>
+
+                <section class="marketCard">
+
+                        <img class="itemImage" src="../images/biology-book.jpg" alt="Used Biology Book">
+                        <div class="itemInfo">
+                            <h3>Used Biology Book</h3>
+                            <p class="categoryBadge">Books</p>
+                            <p>Reported by: Mahin</p>
+                            <p>Reason: Misleading description</p>
+                        </div>
+
+                    <form class="cardControls">
+                        <label>Status
+                        <select id="reportStatus1" name="status">
+                            <option value="">Select status</option>
+                            <option>Pending</option>
+                            <option>Reviewed</option>
+                            <option>Rejected</option>
+                        </select>
+                        <p class="fieldError" id="reportStatusError1"></p>
+                        </label>
+                        <label>Action
+                        <select id="reportAction1" name="action">
+                            <option value="">Select action</option>
+                            <option>Review post</option>
+                            <option>Keep post</option>
+                            <option>Remove post</option>
+                        </select>
+                        <p class="fieldError" id="reportActionError1"></p>
+                        </label>
+
+                            <div>
+                                <button type="button" onclick="validate_report1()">Save</button>
+                                <button type="button" class="resetButton" onclick="reset_report1()">Reset</button>
+                            </div>
+
+                    </form>
+                </section>
+                <section class="marketCard">
+
+                        <img class="itemImage" src="../images/calculator.jpg" alt="Scientific Calculator">
+                        <div class="itemInfo">
+                            <h3>Scientific Calculator</h3>
+                            <p class="categoryBadge">Electronics</p>
+                            <p>Reported by: Fabiha</p>
+                            <p>Reason: Wrong price</p>
+                        </div>
+
+                    <form class="cardControls">
+                        <label>Status
+                        <select id="reportStatus2" name="status">
+                            <option value="" selected>Select status</option>
+                            <option>Pending</option>
+                            <option>Reviewed</option>
+                            <option>Rejected</option>
+                        </select>
+                        <p class="fieldError" id="reportStatusError2"></p>
+                        </label>
+                        <label>Action
+                        <select id="reportAction2" name="action">
+                            <option value="">Select action</option>
+                            <option>Review post</option>
+                            <option>Keep post</option>
+                            <option>Remove post</option>
+                        </select>
+                        <p class="fieldError" id="reportActionError2"></p>
+                        </label>
+
+                            <div>
+                                <button type="button" onclick="validate_report2()">Save</button>
+                                <button type="button" class="resetButton" onclick="reset_report2()">Reset</button>
+                            </div>
+
+                    </form>
+                </section>
+                <section class="marketCard">
+
+                        <img class="itemImage" src="../images/study-desk.jpg" alt="Study Desk">
+                        <div class="itemInfo">
+                            <h3>Study Desk</h3>
+                            <p class="categoryBadge">Furniture</p>
+                            <p>Reported by: Rikti</p>
+                            <p>Reason: Post is no longer available</p>
+                        </div>
+
+                    <form class="cardControls">
+                        <label>Status
+                        <select id="reportStatus3" name="status">
+                            <option value="" selected>Select status</option>
+                            <option>Pending</option>
+                            <option>Reviewed</option>
+                            <option>Rejected</option>
+                        </select>
+                        <p class="fieldError" id="reportStatusError3"></p>
+                        </label>
+                        <label>Action
+                        <select id="reportAction3" name="action">
+                            <option value="">Select action</option>
+                            <option>Review post</option>
+                            <option>Keep post</option>
+                            <option>Remove post</option>
+                        </select>
+                        <p class="fieldError" id="reportActionError3"></p>
+                        </label>
+
+                            <div>
+                                <button type="button" onclick="validate_report3()">Save</button>
+                                <button type="button" class="resetButton" onclick="reset_report3()">Reset</button>
+                            </div>
+
+                    </form>
+                </section>
+
+        </section>
+
+        <section id="exchangeRequests" class="activityTable">
+            <header class="sectionHeading">
+                <h2>Exchange and Buy Requests</h2>
+                <p class="totalBadge">Total: 3 Requests</p>
+            </header>
+
+                <section class="requestCard">
+
+                        <img src="../images/physics-notes.jpg" alt="Physics Notes">
+                        <div>
+                            <h3>Physics Notes</h3>
+                            <p>Request type: Exchange</p>
+                            <p>Requested by: Mahsan</p>
+                            <p>Offer: Biology Notes</p>
+                            <p>Request date: Yesterday</p>
+                        </div>
+
+                    <form class="requestControls">
+                        <label>Status
+                            <select id="exchangeStatus1" name="exchange-status">
+                                <option value="" selected>Select status</option>
+                                <option>Pending</option>
+                                <option>Accepted</option>
+                                <option>Declined</option>
+                                <option>Completed</option>
+                            </select>
+                            <p class="fieldError" id="exchangeStatusError1"></p>
+                        </label>
+                        <label>Action
+                            <select id="exchangeAction1" name="exchange-action">
+                                <option value="" selected>Select action</option>
+                                <option>View request</option>
+                                <option>Contact student</option>
+                            </select>
+                            <p class="fieldError" id="exchangeActionError1"></p>
+                        </label>
+
+                            <div>
+                                <button type="button" onclick="validate_exchange1()">Save</button>
+                                <button type="button" class="resetButton" onclick="reset_exchange1()">Reset</button>
+                            </div>
+
+                    </form>
+                </section>
+                <section class="requestCard">
+
+                        <img src="../images/WirelessEarbuds.jpg" alt="Wireless Earbuds">
+                        <div>
+                            <h3>Wireless Earbuds</h3>
+                            <p>Request type: Buy</p>
+                            <p>Requested by: Nusrat</p>
+                            <p>Offer: Tk 1,200</p>
+                            <p>Request date: Today</p>
+                        </div>
+
+                    <form class="requestControls">
+                        <label>Status
+                            <select id="exchangeStatus2" name="exchange-status">
+                                <option value="" selected>Select status</option>
+                                <option>Pending</option>
+                                <option>Accepted</option>
+                                <option>Declined</option>
+                                <option>Completed</option>
+                            </select>
+                            <p class="fieldError" id="exchangeStatusError2"></p>
+                        </label>
+                        <label>Action
+                            <select id="exchangeAction2" name="exchange-action">
+                                <option value="" selected>Select action</option>
+                                <option>View request</option>
+                                <option>Contact student</option>
+                            </select>
+                            <p class="fieldError" id="exchangeActionError2"></p>
+                        </label>
+
+                            <div>
+                                <button type="button" onclick="validate_exchange2()">Save</button>
+                                <button type="button" class="resetButton" onclick="reset_exchange2()">Reset</button>
+                            </div>
+
+                    </form>
+                </section>
+                <section class="requestCard">
+
+                        <img src="../images/Cycle Helmet.jpg" alt="Cycle Helmet">
+                        <div>
+                            <h3>Cycle Helmet</h3>
+                            <p>Request type: Exchange</p>
+                            <p>Requested by: Samin</p>
+                            <p>Offer: Sports Bag</p>
+                            <p>Request date: 2 days ago</p>
+                        </div>
+
+                    <form class="requestControls">
+                        <label>Status
+                            <select id="exchangeStatus3" name="exchange-status">
+                                <option value="" selected>Select status</option>
+                                <option>Pending</option>
+                                <option>Accepted</option>
+                                <option>Declined</option>
+                                <option>Completed</option>
+                            </select>
+                            <p class="fieldError" id="exchangeStatusError3"></p>
+                        </label>
+                        <label>Action
+                            <select id="exchangeAction3" name="exchange-action">
+                                <option value="" selected>Select action</option>
+                                <option>View request</option>
+                                <option>Contact student</option>
+                            </select>
+                            <p class="fieldError" id="exchangeActionError3"></p>
+                        </label>
+
+                            <div>
+                                <button type="button" onclick="validate_exchange3()">Save</button>
+                                <button type="button" class="resetButton" onclick="reset_exchange3()">Reset</button>
+                            </div>
+
+                    </form>
+                </section>
+
+        </section>
+    </div>
+
+    <footer class="pageFooter">
+        <p>&copy; 2026 PabeKothay. All rights reserved.</p>
+        <p>Find what you need, share what you have.</p>
+    </footer>
+</body>
+</html>

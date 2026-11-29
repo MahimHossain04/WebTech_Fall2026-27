@@ -36,12 +36,10 @@ include "../../Controller/ValidationController.php";
 
             <span class="field-label">Gender</span>
             <label class="gender-option">
-                <input type="radio" name="Gender" value="Female" <?php echo $GenderFemaleChecked; ?>>
-                Female
+                <input type="radio" name="Gender" value="Female" <?php echo $GenderFemaleChecked; ?>>Female
             </label>
             <label class="gender-option">
-                <input type="radio" name="Gender" value="Male" <?php echo $GenderMaleChecked; ?>>
-                Male
+                <input type="radio" name="Gender" value="Male" <?php echo $GenderMaleChecked; ?>>Male
             </label>
             <label class="gender-option">
                 <input type="radio" name="Gender" value="Other" <?php echo $GenderOtherChecked; ?>>

@@ -45,11 +45,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
                 "httponly" => true,
                 "samesite" => "Lax",
             ];
-            setcookie(
-                "remember_staff_username",
-                $RememberUsername ? $Username : "",
-                $cookieOptions
-            );
+            setcookie("remember_staff_username",$RememberUsername ? $Username : "",$cookieOptions);
 
             header("Location: Dashboard_staff.html");
             exit();

@@ -44,17 +44,7 @@ class Database
         $sql = "INSERT INTO registration (FirstName, LastName, Username, Email, Phone, Gender, Area, Password)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param(
-            "ssssssss",
-            $firstName,
-            $lastName,
-            $username,
-            $email,
-            $phone,
-            $gender,
-            $area,
-            $passwordHash
-        );
+        $stmt->bind_param("ssssssss",$firstName,$lastName,$username,$email,$phone,$gender,$area,$passwordHash);
         $success = $stmt->execute();
         $stmt->close();
 

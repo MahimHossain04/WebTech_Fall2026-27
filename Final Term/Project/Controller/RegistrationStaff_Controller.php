@@ -115,12 +115,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $Password = $_POST["password"] ?? "";
     $ConfirmPassword = $_POST["confirm_password"] ?? "";
 
-    $AllowedSupportAreas = [
-        "customer-complaints",
-        "listing-review",
-        "delivery-support",
-        "general-support",
-    ];
+    $AllowedSupportAreas = ["customer-complaints","listing-review","delivery-support","general-support",];
     $PostedSupportAreas = $_POST["support_areas"] ?? [];
     if (is_array($PostedSupportAreas)) {
         foreach ($PostedSupportAreas as $area) {
@@ -151,16 +146,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
             $db = new Database();
             if ($db->userExist($Username)) {
                 $UsernameError = "Username Already Exists";
-            } elseif ($db->createUser(
-                $FirstName,
-                $LastName,
-                $Username,
-                $WorkEmail,
-                $Phone,
-                $Gender,
-                $SupportAreas,
-                $Password
-            )) {
+            } elseif ($db->createUser($FirstName,$LastName,$Username,$WorkEmail,$Phone,$Gender,$SupportAreas,$Password)) {
                 $_SESSION["staff_registration_message"] = "Registration complete. You can now log in.";
                 header("Location: Login_Staff.php");
                 exit();

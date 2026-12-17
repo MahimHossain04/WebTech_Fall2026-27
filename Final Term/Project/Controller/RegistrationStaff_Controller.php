@@ -1,14 +1,13 @@
 <?php
 require_once __DIR__ . "/../Model/db.php";
-session_start();
 
 function validateStaffName($name)
 {
     if ($name == "") {
         return "Name Is Required";
     }
-    if (strlen($name) > 50) {
-        return "Name Must be at most 50 characters";
+    if (!preg_match("/^[a-zA-Z. ]{3,50}$/", $name)) {
+        return "Name Must be 3-50 letters (Space and dot will be allowed)";
     }
     return "";
 }
@@ -29,7 +28,7 @@ function validateStaffPhone($phone)
     if ($phone == "") {
         return "Phone Is Required";
     }
-    if (!preg_match('/^\+?[0-9\s()-]{10,20}$/', $phone)) {
+    if (!preg_match('/^(?:\+?88)?01[3-9]\d{8}$/', $phone)) {
         return "Enter a Valid Phone Number";
     }
     return "";
@@ -70,6 +69,9 @@ function validateStaffPassword($password)
     if (strlen($password) < 8) {
         return "Password Must be at least 8 characters";
     }
+    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $password)) {
+        return "Please follow the password rules";
+    }
     return "";
 }
 
@@ -104,6 +106,23 @@ $SupportAreasError = "";
 $PasswordError = "";
 $ConfirmPasswordError = "";
 $RegistrationError = "";
+
+if (isset($_POST["checkUser"])) {
+    $Username = trim($_POST["username"] ?? "");
+    $UsernameError = validateStaffUsername($Username);
+
+    if ($UsernameError == "") {
+        $db = new Database();
+        if ($db->userExist($Username)) {
+            $UsernameError = "User Name Already Exist";
+        }
+    }
+
+    echo $UsernameError == ""
+        ? "<span class='success' style='color: #15803d;'>User Name Available</span>"
+        : $UsernameError;
+    exit();
+}
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $FirstName = trim($_POST["first_name"] ?? "");
@@ -142,20 +161,14 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $SupportAreasError == "" && $PasswordError == "" &&
         $ConfirmPasswordError == ""
     ) {
-        try {
-            $db = new Database();
-            if ($db->userExist($Username)) {
-                $UsernameError = "Username Already Exists";
-            } elseif ($db->createUser($FirstName,$LastName,$Username,$WorkEmail,$Phone,$Gender,$SupportAreas,$Password)) {
-                $_SESSION["staff_registration_message"] = "Registration complete. You can now log in.";
-                header("Location: Login_Staff.php");
-                exit();
-            } else {
-                $RegistrationError = "Registration Failed";
-            }
-        } catch (mysqli_sql_exception $error) {
-            error_log($error->getMessage());
-            $RegistrationError = "Database error. Please try again.";
+        $db = new Database();
+        if ($db->userExist($Username)) {
+            $UsernameError = "User Name Already Exist";
+        } elseif ($db->createUser($FirstName,$LastName,$Username,$WorkEmail,$Phone,$Gender,$SupportAreas,$Password)) {
+            header("Location: Login_Staff.php");
+            exit();
+        } else {
+            $RegistrationError = "Registration Failed";
         }
     }
 }

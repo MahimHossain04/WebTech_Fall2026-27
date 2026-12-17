@@ -30,18 +30,18 @@
                     <legend>Account Login</legend>
                 <div class="formField">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" autocomplete="username"
+                    <input type="text" id="username" name="username"
                            value="<?php echo htmlspecialchars($Username); ?>">
                     <p class="fieldError"><?php echo htmlspecialchars($UsernameError); ?></p>
                 </div>
 
                 <div class="formField">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password">
+                    <input type="password" id="password" name="password">
                     <p class="fieldError"><?php echo htmlspecialchars($PasswordError); ?></p>
                 </div>
                 <div class="formField">
-                    <label><input type="checkbox" name="remember" <?php echo $RememberUsername ? "checked" : ""; ?>> Remember Me</label>
+                    <label><input type="checkbox" name="remember" <?php echo $Remember ? "checked" : ""; ?>> Remember Me</label>
                 </div>
                 </fieldset>
 
@@ -49,7 +49,7 @@
                     <button class="button filledButton" type="submit">Log in</button>
                     <a class="loginLink" href="Registration_Staff.php">Need an account? Register</a>
                 </div>
-                <p class="fieldError"><?php echo htmlspecialchars($LoginError !== "" ? $LoginError : $LoginMessage); ?></p>
+                <p class="fieldError"><?php echo htmlspecialchars($LoginError); ?></p>
             </form>
         </div>
 

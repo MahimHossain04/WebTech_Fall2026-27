@@ -2,30 +2,49 @@
 require_once __DIR__ . "/../Model/db.php";
 session_start();
 
+function validateStaffLoginUsername($username)
+{
+    if ($username == "") {
+        return "Username Is Required";
+    }
+    if (!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $username)) {
+        return "Username Must be 4-20 characters (letters, numbers, underscore)";
+    }
+    return "";
+}
+
+function validateStaffLoginPassword($password)
+{
+    if ($password == "") {
+        return "Password Is Required";
+    }
+    if (strlen($password) < 8) {
+        return "Password Must be at least 8 characters";
+    }
+    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $password)) {
+        return "Please follow the password rules";
+    }
+    return "";
+}
+
 $Username = "";
 $UsernameError = "";
 $PasswordError = "";
 $LoginError = "";
-$LoginMessage = $_SESSION["staff_registration_message"] ?? "";
-unset($_SESSION["staff_registration_message"]);
-$RememberUsername = isset($_COOKIE["remember_staff_username"])
-    && is_string($_COOKIE["remember_staff_username"]);
+$Remember = false;
 
-if ($RememberUsername) {
+if (isset($_COOKIE["remember_staff_username"]) && is_string($_COOKIE["remember_staff_username"])) {
     $Username = $_COOKIE["remember_staff_username"];
+    $Remember = true;
 }
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $Username = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
-    $RememberUsername = isset($_POST["remember"]);
+    $Remember = isset($_POST["remember"]);
 
-    if ($Username == "") {
-        $UsernameError = "Username Is Required";
-    }
-    if ($Password == "") {
-        $PasswordError = "Password Is Required";
-    }
+    $UsernameError = validateStaffLoginUsername($Username);
+    $PasswordError = validateStaffLoginPassword($Password);
 
     if ($UsernameError == "" && $PasswordError == "") {
         $db = new Database();
@@ -38,16 +57,13 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
             $_SESSION["staff_id"] = $Staff["ID"];
             $_SESSION["staff_username"] = $Staff["Username"];
 
-            $cookieOptions = [
-                "expires" => $RememberUsername ? time() + (86400 * 3) : time() - 3600,
-                "path" => "/",
-                "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
-                "httponly" => true,
-                "samesite" => "Lax",
-            ];
-            setcookie("remember_staff_username",$RememberUsername ? $Username : "",$cookieOptions);
+            if ($Remember) {
+                setcookie("remember_staff_username", $Username, time() + 86400 * 3, "/");
+            } else {
+                setcookie("remember_staff_username", "", time() - 86400 * 3, "/");
+            }
 
-            header("Location: Dashboard_staff.html");
+            header("Location: Dashboard_staff.php");
             exit();
         }
 

@@ -43,7 +43,7 @@
                 <div class="formField">
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($Username); ?>">
-                    <span class="fieldError"><?php echo htmlspecialchars($UsernameError); ?></span>
+                    <span id="userresponse" class="fieldError" aria-live="polite"><?php echo htmlspecialchars($UsernameError); ?></span>
                 </div>
 
                 <div class="formField">
@@ -116,7 +116,7 @@
             <p>Find what you need, share what you have.</p>
         </footer>
     </div>
-    
+    <script src="../JS/CheckUser.js"></script>
 </body>
 </html>
 

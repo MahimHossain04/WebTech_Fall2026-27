@@ -44,7 +44,7 @@ $RecentRequests = $db->getRecentSupportRequests();
     <div>
         <header class="dashboardWelcome">
             <p class="dashboardWelcomeLabel">Welcome</p>
-            <h1>Customer Support Officer: <?php echo htmlspecialchars($StaffUsername, ENT_QUOTES, "UTF-8"); ?></h1>
+            <h1>Customer Support Officer: <?php echo htmlspecialchars($StaffUsername); ?></h1>
             <p>Here is an overview of student support requests and reported listings.</p>
         </header>
         <div class="summaryCards">
@@ -95,10 +95,10 @@ $RecentRequests = $db->getRecentSupportRequests();
                             $Status = $StatusLabels[$request["status"]] ?? "Unknown";
                             ?>
                             <tr>
-                                <td><?php echo htmlspecialchars($Activity, ENT_QUOTES, "UTF-8"); ?></td>
-                                <td><?php echo htmlspecialchars($request["title"], ENT_QUOTES, "UTF-8"); ?></td>
-                                <td><?php echo htmlspecialchars($Status, ENT_QUOTES, "UTF-8"); ?></td>
-                                <td><?php echo htmlspecialchars(date("M j, Y", strtotime($request["updated_at"])), ENT_QUOTES, "UTF-8"); ?></td>
+                                <td><?php echo htmlspecialchars($Activity); ?></td>
+                                <td><?php echo htmlspecialchars($request["title"]); ?></td>
+                                <td><?php echo htmlspecialchars($Status); ?></td>
+                                <td><?php echo htmlspecialchars(date("M j, Y", strtotime($request["updated_at"]))); ?></td>
                             </tr>
                         <?php } ?>
                     <?php } ?>

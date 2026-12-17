@@ -28,7 +28,7 @@
         <h1>Access Requests</h1>
         <p>Request a staff account or permission change. An Admin must approve requests before they take effect.</p>
         <?php if ($AccessMessage != "") { ?>
-            <p class="<?php echo $AccessMessageClass; ?>"><?php echo htmlspecialchars($AccessMessage, ENT_QUOTES, "UTF-8"); ?></p>
+            <p class="<?php echo $AccessMessageClass; ?>"><?php echo htmlspecialchars($AccessMessage); ?></p>
         <?php } ?>
 
         <section class="activityTable">
@@ -43,20 +43,20 @@
                             <?php for ($index = 0; $index < count($AccessRequestTypes); $index++) {
                                 $RequestTypeValue = array_keys($AccessRequestTypes)[$index];
                                 ?>
-                                <option value="<?php echo htmlspecialchars($RequestTypeValue, ENT_QUOTES, "UTF-8"); ?>" <?php echo $RequestType === $RequestTypeValue ? "selected" : ""; ?>><?php echo htmlspecialchars($AccessRequestTypes[$RequestTypeValue], ENT_QUOTES, "UTF-8"); ?></option>
+                                <option value="<?php echo htmlspecialchars($RequestTypeValue); ?>" <?php echo $RequestType === $RequestTypeValue ? "selected" : ""; ?>><?php echo htmlspecialchars($AccessRequestTypes[$RequestTypeValue]); ?></option>
                             <?php } ?>
                         </select>
-                        <p class="fieldError"><?php echo htmlspecialchars($RequestErrors["type"], ENT_QUOTES, "UTF-8"); ?></p>
+                        <p class="fieldError"><?php echo htmlspecialchars($RequestErrors["type"]); ?></p>
                     </div>
                     <div>
                         <label for="staffIdentifier">Staff name or work email</label><br>
-                        <input type="text" id="staffIdentifier" name="staff_identifier" value="<?php echo htmlspecialchars($StaffIdentifier, ENT_QUOTES, "UTF-8"); ?>">
-                        <p class="fieldError"><?php echo htmlspecialchars($RequestErrors["staff"], ENT_QUOTES, "UTF-8"); ?></p>
+                        <input type="text" id="staffIdentifier" name="staff_identifier" value="<?php echo htmlspecialchars($StaffIdentifier); ?>">
+                        <p class="fieldError"><?php echo htmlspecialchars($RequestErrors["staff"]); ?></p>
                     </div>
                     <div>
                         <label for="requestReason">Reason for request</label><br>
-                        <textarea id="requestReason" name="reason" rows="4"><?php echo htmlspecialchars($RequestReason, ENT_QUOTES, "UTF-8"); ?></textarea>
-                        <p class="fieldError"><?php echo htmlspecialchars($RequestErrors["reason"], ENT_QUOTES, "UTF-8"); ?></p>
+                        <textarea id="requestReason" name="reason" rows="4"><?php echo htmlspecialchars($RequestReason); ?></textarea>
+                        <p class="fieldError"><?php echo htmlspecialchars($RequestErrors["reason"]); ?></p>
                     </div>
                     <button type="submit" name="command" value="submit">Submit for Admin approval</button>
                     <button type="submit" class="resetButton" name="command" value="reset">Reset</button>
@@ -85,10 +85,10 @@
                             $Request = $AccessRequests[$index];
                             ?>
                             <tr>
-                                <td><?php echo htmlspecialchars($AccessRequestTypes[$Request["request_type"]] ?? "Access request", ENT_QUOTES, "UTF-8"); ?></td>
-                                <td><?php echo htmlspecialchars($Request["staff_identifier"], ENT_QUOTES, "UTF-8"); ?></td>
-                                <td><?php echo htmlspecialchars(date("M j, Y", strtotime($Request["submitted_at"])), ENT_QUOTES, "UTF-8"); ?></td>
-                                <td><?php echo htmlspecialchars($Request["status"], ENT_QUOTES, "UTF-8"); ?></td>
+                                <td><?php echo htmlspecialchars($AccessRequestTypes[$Request["request_type"]] ?? "Access request"); ?></td>
+                                <td><?php echo htmlspecialchars($Request["staff_identifier"]); ?></td>
+                                <td><?php echo htmlspecialchars(date("M j, Y", strtotime($Request["submitted_at"]))); ?></td>
+                                <td><?php echo htmlspecialchars($Request["status"]); ?></td>
                             </tr>
                         <?php } ?>
                     <?php } ?>

@@ -28,7 +28,7 @@
         <h1>Marketplace Management</h1>
         <p>Review reported posts and manage student buy and exchange requests.</p>
         <?php if ($MarketplaceMessage != "") { ?>
-            <p class="<?php echo $MarketplaceMessageClass; ?>"><?php echo htmlspecialchars($MarketplaceMessage, ENT_QUOTES, "UTF-8"); ?></p>
+            <p class="<?php echo $MarketplaceMessageClass; ?>"><?php echo htmlspecialchars($MarketplaceMessage); ?></p>
         <?php } ?>
 
         <section id="activity" class="activityTable">
@@ -44,12 +44,12 @@
                 $Errors = $MarketplaceFormErrors["reported_post"][$cardNumber] ?? ["status" => "", "action" => ""];
                 ?>
                 <section class="marketCard">
-                    <img class="itemImage" src="<?php echo htmlspecialchars($post["image"], ENT_QUOTES, "UTF-8"); ?>" alt="<?php echo htmlspecialchars($post["imageAlt"], ENT_QUOTES, "UTF-8"); ?>">
+                    <img class="itemImage" src="<?php echo htmlspecialchars($post["image"]); ?>" alt="<?php echo htmlspecialchars($post["imageAlt"]); ?>">
                     <div class="itemInfo">
-                        <h3><?php echo htmlspecialchars($post["title"], ENT_QUOTES, "UTF-8"); ?></h3>
-                        <p class="categoryBadge"><?php echo htmlspecialchars($post["category"], ENT_QUOTES, "UTF-8"); ?></p>
-                        <p>Reported by: <?php echo htmlspecialchars($post["reportedBy"], ENT_QUOTES, "UTF-8"); ?></p>
-                        <p>Reason: <?php echo htmlspecialchars($post["reason"], ENT_QUOTES, "UTF-8"); ?></p>
+                        <h3><?php echo htmlspecialchars($post["title"]); ?></h3>
+                        <p class="categoryBadge"><?php echo htmlspecialchars($post["category"]); ?></p>
+                        <p>Reported by: <?php echo htmlspecialchars($post["reportedBy"]); ?></p>
+                        <p>Reason: <?php echo htmlspecialchars($post["reason"]); ?></p>
                     </div>
 
                     <form class="cardControls" method="post" action="">
@@ -61,10 +61,10 @@
                                 <?php for ($statusIndex = 0; $statusIndex < count($ReportedPostStatuses); $statusIndex++) {
                                     $status = $ReportedPostStatuses[$statusIndex];
                                     ?>
-                                    <option value="<?php echo htmlspecialchars($status, ENT_QUOTES, "UTF-8"); ?>" <?php echo $Selection["status"] === $status ? "selected" : ""; ?>><?php echo htmlspecialchars($status, ENT_QUOTES, "UTF-8"); ?></option>
+                                    <option value="<?php echo htmlspecialchars($status); ?>" <?php echo $Selection["status"] === $status ? "selected" : ""; ?>><?php echo htmlspecialchars($status); ?></option>
                                 <?php } ?>
                             </select>
-                            <p class="fieldError" id="reportStatusError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["status"], ENT_QUOTES, "UTF-8"); ?></p>
+                            <p class="fieldError" id="reportStatusError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["status"]); ?></p>
                         </label>
                         <label>Action
                             <select id="reportAction<?php echo $cardNumber; ?>" name="action">
@@ -72,10 +72,10 @@
                                 <?php for ($actionIndex = 0; $actionIndex < count($ReportedPostActions); $actionIndex++) {
                                     $action = $ReportedPostActions[$actionIndex];
                                     ?>
-                                    <option value="<?php echo htmlspecialchars($action, ENT_QUOTES, "UTF-8"); ?>" <?php echo $Selection["action"] === $action ? "selected" : ""; ?>><?php echo htmlspecialchars($action, ENT_QUOTES, "UTF-8"); ?></option>
+                                    <option value="<?php echo htmlspecialchars($action); ?>" <?php echo $Selection["action"] === $action ? "selected" : ""; ?>><?php echo htmlspecialchars($action); ?></option>
                                 <?php } ?>
                             </select>
-                            <p class="fieldError" id="reportActionError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["action"], ENT_QUOTES, "UTF-8"); ?></p>
+                            <p class="fieldError" id="reportActionError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["action"]); ?></p>
                         </label>
                         <div>
                             <button type="submit" name="command" value="save">Save</button>
@@ -99,13 +99,13 @@
                 $Errors = $MarketplaceFormErrors["exchange_request"][$cardNumber] ?? ["status" => "", "action" => ""];
                 ?>
                 <section class="requestCard">
-                    <img src="<?php echo htmlspecialchars($request["image"], ENT_QUOTES, "UTF-8"); ?>" alt="<?php echo htmlspecialchars($request["imageAlt"], ENT_QUOTES, "UTF-8"); ?>">
+                    <img src="<?php echo htmlspecialchars($request["image"]); ?>" alt="<?php echo htmlspecialchars($request["imageAlt"]); ?>">
                     <div>
-                        <h3><?php echo htmlspecialchars($request["title"], ENT_QUOTES, "UTF-8"); ?></h3>
-                        <p>Request type: <?php echo htmlspecialchars($request["type"], ENT_QUOTES, "UTF-8"); ?></p>
-                        <p>Requested by: <?php echo htmlspecialchars($request["requestedBy"], ENT_QUOTES, "UTF-8"); ?></p>
-                        <p>Offer: <?php echo htmlspecialchars($request["offer"], ENT_QUOTES, "UTF-8"); ?></p>
-                        <p>Request date: <?php echo htmlspecialchars($request["date"], ENT_QUOTES, "UTF-8"); ?></p>
+                        <h3><?php echo htmlspecialchars($request["title"]); ?></h3>
+                        <p>Request type: <?php echo htmlspecialchars($request["type"]); ?></p>
+                        <p>Requested by: <?php echo htmlspecialchars($request["requestedBy"]); ?></p>
+                        <p>Offer: <?php echo htmlspecialchars($request["offer"]); ?></p>
+                        <p>Request date: <?php echo htmlspecialchars($request["date"]); ?></p>
                     </div>
 
                     <form class="requestControls" method="post" action="">
@@ -117,10 +117,10 @@
                                 <?php for ($statusIndex = 0; $statusIndex < count($ExchangeRequestStatuses); $statusIndex++) {
                                     $status = $ExchangeRequestStatuses[$statusIndex];
                                     ?>
-                                    <option value="<?php echo htmlspecialchars($status, ENT_QUOTES, "UTF-8"); ?>" <?php echo $Selection["status"] === $status ? "selected" : ""; ?>><?php echo htmlspecialchars($status, ENT_QUOTES, "UTF-8"); ?></option>
+                                    <option value="<?php echo htmlspecialchars($status); ?>" <?php echo $Selection["status"] === $status ? "selected" : ""; ?>><?php echo htmlspecialchars($status); ?></option>
                                 <?php } ?>
                             </select>
-                            <p class="fieldError" id="exchangeStatusError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["status"], ENT_QUOTES, "UTF-8"); ?></p>
+                            <p class="fieldError" id="exchangeStatusError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["status"]); ?></p>
                         </label>
                         <label>Action
                             <select id="exchangeAction<?php echo $cardNumber; ?>" name="action">
@@ -128,10 +128,10 @@
                                 <?php for ($actionIndex = 0; $actionIndex < count($ExchangeRequestActions); $actionIndex++) {
                                     $action = $ExchangeRequestActions[$actionIndex];
                                     ?>
-                                    <option value="<?php echo htmlspecialchars($action, ENT_QUOTES, "UTF-8"); ?>" <?php echo $Selection["action"] === $action ? "selected" : ""; ?>><?php echo htmlspecialchars($action, ENT_QUOTES, "UTF-8"); ?></option>
+                                    <option value="<?php echo htmlspecialchars($action); ?>" <?php echo $Selection["action"] === $action ? "selected" : ""; ?>><?php echo htmlspecialchars($action); ?></option>
                                 <?php } ?>
                             </select>
-                            <p class="fieldError" id="exchangeActionError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["action"], ENT_QUOTES, "UTF-8"); ?></p>
+                            <p class="fieldError" id="exchangeActionError<?php echo $cardNumber; ?>"><?php echo htmlspecialchars($Errors["action"]); ?></p>
                         </label>
                         <div>
                             <button type="submit" name="command" value="save">Save</button>

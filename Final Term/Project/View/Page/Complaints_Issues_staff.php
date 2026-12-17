@@ -28,7 +28,7 @@
         <h1>Complaints &amp; Issues</h1>
         <p>Review and manage support complaints from students.</p>
         <?php if ($ComplaintMessage != "") { ?>
-            <p class="<?php echo $ComplaintMessageClass; ?>"><?php echo htmlspecialchars($ComplaintMessage, ENT_QUOTES, "UTF-8"); ?></p>
+            <p class="<?php echo $ComplaintMessageClass; ?>"><?php echo htmlspecialchars($ComplaintMessage); ?></p>
         <?php } ?>
 
         <div id="activity" class="activityTable">
@@ -60,9 +60,9 @@
                         $Errors = $ComplaintErrors[$ComplaintNumber] ?? ["status" => "", "action" => ""];
                         ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($Complaint["title"], ENT_QUOTES, "UTF-8"); ?></td>
-                            <td><?php echo htmlspecialchars($Complaint["student_name"] ?? "", ENT_QUOTES, "UTF-8"); ?></td>
-                            <td><?php echo htmlspecialchars($Complaint["details"] ?? "", ENT_QUOTES, "UTF-8"); ?></td>
+                            <td><?php echo htmlspecialchars($Complaint["title"]); ?></td>
+                            <td><?php echo htmlspecialchars($Complaint["student_name"] ?? ""); ?></td>
+                            <td><?php echo htmlspecialchars($Complaint["details"] ?? ""); ?></td>
                             <td>
                                 <select id="complaintStatus<?php echo $ComplaintNumber; ?>" name="status" form="complaintForm<?php echo $ComplaintNumber; ?>">
                                     <option value="">Select status</option>
@@ -70,22 +70,22 @@
                                     <?php for ($optionIndex = 0; $optionIndex < count($StatusKeys); $optionIndex++) {
                                         $StatusOption = $StatusKeys[$optionIndex];
                                         ?>
-                                        <option value="<?php echo htmlspecialchars($StatusOption, ENT_QUOTES, "UTF-8"); ?>" <?php echo $Selection["status"] === $StatusOption ? "selected" : ""; ?>><?php echo htmlspecialchars($ComplaintStatuses[$StatusOption], ENT_QUOTES, "UTF-8"); ?></option>
+                                        <option value="<?php echo htmlspecialchars($StatusOption); ?>" <?php echo $Selection["status"] === $StatusOption ? "selected" : ""; ?>><?php echo htmlspecialchars($ComplaintStatuses[$StatusOption]); ?></option>
                                     <?php } ?>
                                 </select>
-                                <p class="fieldError"><?php echo htmlspecialchars($Errors["status"], ENT_QUOTES, "UTF-8"); ?></p>
+                                <p class="fieldError"><?php echo htmlspecialchars($Errors["status"]); ?></p>
                             </td>
-                            <td><?php echo htmlspecialchars(date("M j, Y", strtotime($Complaint["updated_at"])), ENT_QUOTES, "UTF-8"); ?></td>
+                            <td><?php echo htmlspecialchars(date("M j, Y", strtotime($Complaint["updated_at"]))); ?></td>
                             <td>
                                 <select id="complaintAction<?php echo $ComplaintNumber; ?>" name="action" form="complaintForm<?php echo $ComplaintNumber; ?>">
                                     <option value="">Select action</option>
                                     <?php for ($optionIndex = 0; $optionIndex < count($ComplaintActions); $optionIndex++) {
                                         $ActionOption = $ComplaintActions[$optionIndex];
                                         ?>
-                                        <option value="<?php echo htmlspecialchars($ActionOption, ENT_QUOTES, "UTF-8"); ?>" <?php echo $Selection["action"] === $ActionOption ? "selected" : ""; ?>><?php echo htmlspecialchars($ActionOption, ENT_QUOTES, "UTF-8"); ?></option>
+                                        <option value="<?php echo htmlspecialchars($ActionOption); ?>" <?php echo $Selection["action"] === $ActionOption ? "selected" : ""; ?>><?php echo htmlspecialchars($ActionOption); ?></option>
                                     <?php } ?>
                                 </select>
-                                <p class="fieldError"><?php echo htmlspecialchars($Errors["action"], ENT_QUOTES, "UTF-8"); ?></p>
+                                <p class="fieldError"><?php echo htmlspecialchars($Errors["action"]); ?></p>
                             </td>
                             <td>
                                 <form id="complaintForm<?php echo $ComplaintNumber; ?>" method="post" action="">
